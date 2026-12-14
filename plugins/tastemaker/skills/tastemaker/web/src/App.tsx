@@ -19,6 +19,7 @@ import { Parallax, Float } from "@/components/site/Parallax"
 import { HeroTimeline } from "@/components/site/HeroTimeline"
 import { ScrollTriggerRefresh } from "@/components/site/ScrollTriggerRefresh"
 import { SponsorRail, AdvertiseModal, setSponsorCheckoutUrl } from "@/components/site/SponsorRail"
+import { Eyebrow, SectionHead } from "@/components/site/shared"
 
 setSponsorCheckoutUrl("https://buy.polar.sh/polar_cl_v360Z1xaM0O7QadiXzo5OlRjgaWGIZvxGhNir4LllXc")
 
@@ -54,41 +55,6 @@ function InstallRow({ large = false }: { large?: boolean }) {
         {copied ? <Check size={13} /> : <Copy size={13} />}
         {copied ? "Copied" : "Copy"}
       </button>
-    </div>
-  )
-}
-
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="mb-6 inline-flex w-max items-center gap-2 rounded-full border border-ink/10 bg-ink/[0.04] px-3.5 py-1.5 font-mono text-[0.66rem] font-bold tracking-[0.14em] text-muted-dark uppercase backdrop-blur-xl">
-      <span className="inline-block h-1.5 w-1.5 rounded-full bg-teal-bright" />
-      {children}
-    </p>
-  )
-}
-
-function SectionHead({
-  eyebrow,
-  title,
-  lede,
-  center = false,
-}: {
-  eyebrow: string
-  title: React.ReactNode
-  lede?: string
-  center?: boolean
-}) {
-  return (
-    <div className={center ? "flex flex-col items-center text-center" : ""}>
-      <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 className="max-w-[min(20ch,100%)] font-display text-[clamp(2rem,4.2vw,3.4rem)] leading-[1.06] font-extrabold tracking-[-0.02em] text-foreground">
-        {title}
-      </h2>
-      {lede && (
-        <p className="mt-5 max-w-[min(54ch,100%)] text-[clamp(0.98rem,1.2vw,1.1rem)] leading-relaxed text-muted-dark">
-          {lede}
-        </p>
-      )}
     </div>
   )
 }
@@ -242,7 +208,7 @@ export default function App() {
             <span>tastemaker</span>
           </a>
           <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
-            {[["How it works", "#how"], ["Proof", "#proof"], ["Modes", "#modes"], ["Memory", "#memory"], ["FAQ", "#faq"]].map(([l, h]) => (
+            {[["How it works", "#how"], ["Proof", "#proof"], ["Modes", "#modes"], ["Memory", "#memory"], ["FAQ", "#faq"], ["$49 audit", "/audit/"]].map(([l, h]) => (
               <a key={h} href={h} className="text-[0.86rem] text-muted-dark transition-colors hover:text-foreground">{l}</a>
             ))}
           </nav>
@@ -292,7 +258,7 @@ export default function App() {
           <div data-hero="visual" className="relative mx-auto mt-6 w-[min(1200px,calc(100%-24px))] lg:mt-2">
             <Illustration
               src={`${ILL}/hero-transformation.webp`}
-              alt="A mentor character shows one robot a beautiful, styled landing page while a confused robot beside her holds a stack of identical generic wireframes — the moment an agent gains design taste."
+              alt="A mentor character shows one robot a beautiful, styled landing page while a confused robot beside her holds a stack of identical generic wireframes: the moment an agent gains design taste."
               maxW={1200}
               strength={22}
             />
@@ -366,7 +332,7 @@ export default function App() {
             <Reveal delay={80} className="mt-6">
               <Illustration
                 src={`${ILL}/how-it-works-journey.webp`}
-                alt="A character walks a dotted path through the design process: studying a reference through a magnifying glass, choosing a palette, picking assets from a box, setting type with a ruler, tuning motion on a dashed path, and stamping final approval — then launching the finished page as a paper airplane."
+                alt="A character walks a dotted path through the design process: studying a reference through a magnifying glass, choosing a palette, picking assets from a box, setting type with a ruler, tuning motion on a dashed path, and stamping final approval, then launching the finished page as a paper airplane."
                 maxW={1100}
                 strength={20}
               />
@@ -430,7 +396,7 @@ export default function App() {
 
             <Reveal delay={480} className="mx-auto mt-16 max-w-[860px]">
               <p className="text-center font-mono text-[0.72rem] font-bold tracking-wider text-muted-dark uppercase">
-                not a claim — a graph
+                not a claim, a graph
               </p>
               <h3 className="mt-2 text-center font-display text-[1.6rem] font-extrabold text-foreground">
                 People keep showing up.
@@ -480,7 +446,7 @@ export default function App() {
             <Reveal delay={80} className="mt-4">
               <Illustration
                 src={`${ILL}/modes-outfits.webp`}
-                alt="Five characters, each dressed in a completely different outfit — a bold geometric block-color suit, a flowing translucent gown, plain minimal clothing, a soft rounded polka-dot coat, and a tailor cutting fabric swatches — representing four distinct visual registers built from the same engine."
+                alt="Five characters, each dressed in a completely different outfit: a bold geometric block-color suit, a flowing translucent gown, plain minimal clothing, a soft rounded polka-dot coat, and a tailor cutting fabric swatches. Together they represent four distinct visual registers built from the same engine."
                 maxW={1000}
                 strength={18}
               />
@@ -488,7 +454,7 @@ export default function App() {
 
             <RevealGroup className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {MODES.map((m) => (
-                <figure key={m.name} className="group m-0 overflow-hidden rounded-2xl border border-ink/10 bg-ink/[0.03] transition-all duration-300 hover:-translate-y-1 hover:border-teal-bright/30">
+                <figure key={m.name} className="group m-0 overflow-hidden rounded-2xl border border-ink/10 bg-ink/[0.03] transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-teal-bright/30">
                   <div className="overflow-hidden border-b border-ink/10">
                     <img
                       src={`/assets/modes/${m.file}`}
@@ -512,7 +478,7 @@ export default function App() {
                   Sponsor-exclusive, on top of the free core skill.
                 </p>
                 <a href="https://buy.polar.sh/polar_cl_tY4OjST0hD2YW36YeNrDJgHs6Ybz9vmsQeHNX0YSbl4" target="_blank" rel="noopener" className="inline-flex min-h-[46px] items-center rounded-full bg-teal-bright px-6 font-extrabold text-dark transition hover:brightness-110">
-                  Unlock for $8/month
+                  Get the 4 modes for $8/month
                 </a>
               </div>
             </Reveal>
@@ -637,6 +603,7 @@ export default function App() {
             <a href={REPO} target="_blank" rel="noopener" className="transition-colors hover:text-foreground">GitHub</a>
             <a href={`${REPO}/blob/main/README.md`} target="_blank" rel="noopener" className="transition-colors hover:text-foreground">Docs</a>
             <a href={`${REPO}/blob/main/LICENSE`} target="_blank" rel="noopener" className="transition-colors hover:text-foreground">MIT</a>
+            <a href="/audit/" className="transition-colors hover:text-foreground">Taste audit</a>
             <a href="https://github.com/sponsors/codeswithroh" target="_blank" rel="noopener" className="text-gold transition-opacity hover:opacity-70">Sponsor</a>
           </div>
           <a href="https://x.com/tastemaker_ui" target="_blank" rel="noopener" aria-label="Tastemaker on X" className="grid h-9 w-9 flex-none place-items-center rounded-full border border-ink/10 bg-ink/[0.04] transition hover:bg-ink/10">

@@ -11,10 +11,12 @@ Tastemaker is not a hosted app, a Figma plugin, or a prompt pack. It is a Markdo
 - Works with: Claude Code (skill + plugin marketplace), Gemini CLI, Windsurf, and any agent that can read a SKILL.md-style local skill
 - Optional paid add-on: four sponsor-exclusive visual registers (Brutalist, Glassmorphic, Minimalist, Soft/Calm), $8/month, on top of the free core
 - Source: https://github.com/codeswithroh/tastemaker
+- Score any UI codebase 0-100 on its mechanical checks: `python3 skills/tastemaker/scripts/taste_score.py src/` (anti-slop tells, motion craft, component coherence, contrast). Optional README badge with `--badge`.
 
 ## Pages
 
 - [Home](https://www.tastemaker-skill.online/): what tastemaker is, the six mechanical checks it runs, the four sponsor-exclusive visual registers, and how its memory system works
+- [Taste audit](https://www.tastemaker-skill.online/audit/): a paid ($49) review. A 0-100 score, the 10 most visible fixes with file and line, a human review of hero, palette, type and copy, and a style lock. 3 business days.
 - [SKILL.md](https://github.com/codeswithroh/tastemaker/blob/main/skills/tastemaker/SKILL.md): the actual workflow file an agent reads
 - [Anti-slop checklist](https://github.com/codeswithroh/tastemaker/blob/main/skills/tastemaker/references/anti-slop-checklist.md): the pre-emit self-critique an agent runs before shipping a design
 
